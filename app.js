@@ -44,3 +44,16 @@ function btnAddToCart(index) {
     `
     }
 }
+
+function btnIncrease(index) {
+    let qty = document.getElementById("lblCount" + index);
+    qty.innerHTML = Number(qty.innerHTML) + 1;
+}
+
+
+function btnDecrease(index) {
+    let qty = document.getElementById("lblCount" + index);
+    if (Number(qty.innerHTML) > 1) {
+        qty.innerHTML = Number(qty.innerHTML) - 1;
+    }
+}
