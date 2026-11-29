@@ -43,11 +43,15 @@ function btnAddToCart(index) {
         </div>
     `
     }
+
+    calculateTotal()
 }
 
 function btnIncrease(index) {
     let qty = document.getElementById("lblCount" + index);
     qty.innerHTML = Number(qty.innerHTML) + 1;
+
+    calculateTotal()
 }
 
 
@@ -55,7 +59,10 @@ function btnDecrease(index) {
     let qty = document.getElementById("lblCount" + index);
     if (Number(qty.innerHTML) > 1) {
         qty.innerHTML = Number(qty.innerHTML) - 1;
+    }else{
+        return;
     }
+    calculateTotal()
 }
 
 function calculateTotal() {
@@ -71,4 +78,6 @@ function calculateTotal() {
 
     document.getElementById("lblsubTotalaPrice").innerHTML = "Rs. " + total.toFixed(2);
     document.getElementById("lblTotalaPrice").innerHTML = "Rs. " + total.toFixed(2);
+
+    return total
 }
