@@ -57,3 +57,18 @@ function btnDecrease(index) {
         qty.innerHTML = Number(qty.innerHTML) - 1;
     }
 }
+
+function calculateTotal() {
+    let total = 0;
+
+    products.forEach((element, index) => {
+        let countElement = document.getElementById("lblCount" + index);
+        if (countElement != null) {
+            let count = Number(countElement.innerHTML);
+            total += element.price * count;
+        }
+    });
+
+    document.getElementById("lblsubTotalaPrice").innerHTML = "Rs. " + total.toFixed(2);
+    document.getElementById("lblTotalaPrice").innerHTML = "Rs. " + total.toFixed(2);
+}
