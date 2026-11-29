@@ -81,3 +81,36 @@ function calculateTotal() {
 
     return total
 }
+
+function btnBuy() {
+    let total = calculateTotal();
+
+    let sub = document.getElementById("lblsubTotalaPrice").innerHTML;
+    let totalP = document.getElementById("lblTotalaPrice").innerHTML;
+
+    let orderID = "#001";
+    let now = new Date();
+
+    document.getElementById("billContent").innerHTML = `
+        <div class="receipt">
+            <h3 class="center">Party Time Party Favors</h3>
+            <p class="center">No:12 Gall Road, Panadura</p>
+            <p class="center">Tel:0123456789</p>
+            <hr>
+            <p>Order: ${orderID}</p>
+            <p>Date: ${now.toLocaleDateString()}</p>
+            <hr>
+            <p>Subtotal: ${sub}</p>
+            <p>Discount: Rs. 0.00</p>
+            <hr>
+            <p>Total: ${totalP}</p>
+            <hr>
+            <p class="center">Thank You!</p>
+
+            <button onclick="window.print()">Print</button>
+            <button onclick="document.getElementById('billPopup').style.display='none'">Close</button>
+        </div>
+    `;
+
+    document.getElementById("billPopup").style.display = "flex";
+}
