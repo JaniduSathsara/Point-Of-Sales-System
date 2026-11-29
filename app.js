@@ -1,3 +1,4 @@
+
 const products = [
     {
         name: "Balloons",
@@ -59,7 +60,7 @@ function btnDecrease(index) {
     let qty = document.getElementById("lblCount" + index);
     if (Number(qty.innerHTML) > 1) {
         qty.innerHTML = Number(qty.innerHTML) - 1;
-    }else{
+    } else {
         return;
     }
     calculateTotal()
@@ -115,4 +116,15 @@ function btnBuy() {
     document.getElementById("billPopup").style.display = "flex";
 }
 
-logOut()
+function btnLogin() {
+
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+
+    if (username === "admin" && password === "admin00") {
+        // alert("Login Successful");
+        window.location.assign("homePage.html");
+    } else {
+        alert("Username or password is invalid");
+    }
+}
