@@ -2,23 +2,28 @@
 const products = [
     {
         name: "Balloons",
-        price: 850
+        price: 850,
+        qty:10
     },
     {
         name: "Banners",
-        price: 1200
+        price: 1200,
+        qty:10
     },
     {
         name: "Candles",
-        price: 250
+        price: 250,
+        qty:10
     },
     {
         name: "Gift Box",
-        price: 950
+        price: 950,
+        qty:10
     },
     {
         name: "Party Hats",
-        price: 300
+        price: 300,
+        qty:10
     }
 ]
 
