@@ -1,31 +1,32 @@
 
-const products = [
+const productsList = [
     {
         name: "Balloons",
         price: 850,
-        qty:10
+        qty: 10
     },
     {
         name: "Banners",
         price: 1200,
-        qty:10
+        qty: 10
     },
     {
         name: "Candles",
         price: 250,
-        qty:10
+        qty: 10
     },
     {
         name: "Gift Box",
         price: 950,
-        qty:10
+        qty: 10
     },
     {
         name: "Party Hats",
         price: 300,
-        qty:10
+        qty: 10
     }
 ]
+
 
 function btnAddToCart(index) {
     let qty = document.getElementById("lblCount" + index);
@@ -89,6 +90,11 @@ function calculateTotal() {
 }
 
 function btnBuy() {
+
+    cart.forEach(item => {
+        productsList[item.index].qty -= item.qty;
+    });
+    
     let total = calculateTotal();
 
     let sub = document.getElementById("lblsubTotalaPrice").innerHTML;
@@ -119,6 +125,7 @@ function btnBuy() {
     `;
 
     document.getElementById("billPopup").style.display = "flex";
+
 }
 
 function btnLogin() {
@@ -133,3 +140,37 @@ function btnLogin() {
         alert("Username or password is invalid");
     }
 }
+
+function btnAddProduct() {
+    let emoji = document.getElementById("lblProduct").value
+    let pName = document.getElementById("lblProductName").value
+    let pPrice = document.getElementById("lblProductPrice").value
+    let Pqty = document.getElementById("lblProductQty").value
+    // console.log(emoji);
+
+    pr
+
+    document.getElementById("newProducts").innerHTML += `
+    <div class="product-card">
+        <div class="product-img">${emoji}</div>
+        <h4 class="product-name">${pName}</h4>
+        <p class="product-price">Rs.${pPrice}</p>
+        <h5 class="product-name">qty: ${Pqty}</h5>
+        <button class="add-cart-btn" onclick="btnEdit()">
+            Edit
+        </button>
+    </div>`
+
+    document.getElementById("lblProductsDisplay").innerHTML += `
+        <div class="product-card">
+            <div class="product-img">${emoji}</div>
+            <h4 class="product-name">${pName}</h4>
+            <p class="product-price">Rs.${pPrice}</p>
+            <button class="add-cart-btn" onclick="btnAddToCart(${index})">
+                Add to Cart
+            </button>
+        </div>
+    `
+
+}
+
