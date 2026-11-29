@@ -114,3 +114,5 @@ function btnBuy() {
 
     document.getElementById("billPopup").style.display = "flex";
 }
+
+logOut()
