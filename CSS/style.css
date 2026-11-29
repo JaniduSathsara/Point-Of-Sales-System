@@ -17,6 +17,7 @@ body {
 
 .sidebar {
     width: 240px;
+    min-height: 100vh;
     background-color: #ffffff;
     padding: 25px 18px;
     display: flex;
@@ -66,8 +67,8 @@ body {
 }
 
 .logout {
-    margin-top: auto;
-    padding-top: 30px;
+    margin-top: 20px;
+    padding: 15px;
 }
 
 .logout-link {
