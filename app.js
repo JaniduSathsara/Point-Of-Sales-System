@@ -1,4 +1,3 @@
-
 const productsList = [
     {
         name: "Balloons",
@@ -26,6 +25,9 @@ const productsList = [
         qty: 10
     }
 ]
+
+let products = JSON.stringify(productsList)
+localStorage.setItem("productList",products)
 
 
 function btnAddToCart(index) {
@@ -91,10 +93,7 @@ function calculateTotal() {
 
 function btnBuy() {
 
-    cart.forEach(item => {
-        productsList[item.index].qty -= item.qty;
-    });
-    
+
     let total = calculateTotal();
 
     let sub = document.getElementById("lblsubTotalaPrice").innerHTML;
@@ -148,7 +147,6 @@ function btnAddProduct() {
     let Pqty = document.getElementById("lblProductQty").value
     // console.log(emoji);
 
-    pr
 
     document.getElementById("newProducts").innerHTML += `
     <div class="product-card">
@@ -173,4 +171,5 @@ function btnAddProduct() {
     `
 
 }
+
 
