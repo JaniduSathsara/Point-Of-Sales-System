@@ -1,4 +1,3 @@
-
 let products = [
     {
         name: "Balloons",
@@ -20,7 +19,7 @@ let products = [
         name: "Party Hats",
         price: 300, qty: 10
     }
-];
+]
 
 function btnAddToCart(index) {
     let qty = document.getElementById("lblCount" + index);
@@ -80,13 +79,10 @@ function calculateTotal() {
             let count = Number(countElement.innerHTML);
             total += element.price * count;
         }
-    });
+    })
 
-    document.getElementById("lblsubTotalaPrice").innerHTML =
-        "Rs. " + total.toFixed(2);
-
-    document.getElementById("lblTotalaPrice").innerHTML =
-        "Rs. " + total.toFixed(2);
+    document.getElementById("lblsubTotalaPrice").innerHTML =  "Rs. " + total.toFixed(2);
+    document.getElementById("lblTotalaPrice").innerHTML = "Rs. " + total.toFixed(2);
 
     return total;
 }
