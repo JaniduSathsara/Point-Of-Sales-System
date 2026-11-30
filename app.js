@@ -144,6 +144,8 @@ function btnAddProduct() {
         qty: pQty
     })
 
+    localStorage.setItem(products)
+
     document.getElementById("newProducts").innerHTML += `
         <div class="product-card">
             <div class="product-img">${emoji}</div>
