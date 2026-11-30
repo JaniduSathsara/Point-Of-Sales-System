@@ -42,7 +42,7 @@ function btnAddToCart(index) {
                     <button onclick="btnIncrease(${index})">+</button>
                 </div>
             </div>
-        `;
+        `
     }
 
     calculateTotal();
@@ -67,7 +67,7 @@ function btnDecrease(index) {
         return;
     }
 
-    calculateTotal();
+    calculateTotal()
 }
 
 function calculateTotal() {
@@ -84,7 +84,7 @@ function calculateTotal() {
     document.getElementById("lblsubTotalaPrice").innerHTML =  "Rs. " + total.toFixed(2);
     document.getElementById("lblTotalaPrice").innerHTML = "Rs. " + total.toFixed(2);
 
-    return total;
+    return total
 }
 
 function btnBuy() {
@@ -114,7 +114,7 @@ function btnBuy() {
             <button onclick="window.print()">Print</button>
             <button onclick="document.getElementById('billPopup').style.display='none'">Close</button>
         </div>
-    `;
+    `
 
     document.getElementById("billPopup").style.display = "flex";
 }
@@ -131,20 +131,10 @@ function btnLogin() {
 }
 
 function btnAddProduct() {
-    let emoji = document.getElementById("lblProduct").value;
-    let pName = document.getElementById("lblProductName").value;
-    let pPrice = Number(document.getElementById("lblProductPrice").value);
-    let pQty = Number(document.getElementById("lblProductQty").value);
-
-    let index = products.length;
-
-    products.push({
-        name: pName,
-        price: pPrice,
-        qty: pQty
-    })
-
-    localStorage.setItem(products)
+    let emoji = document.getElementById("lblProduct").value
+    let pName = document.getElementById("lblProductName").value
+    let pPrice = Number(document.getElementById("lblProductPrice").value)
+    let pQty = Number(document.getElementById("lblProductQty").value)
 
     document.getElementById("newProducts").innerHTML += `
         <div class="product-card">
@@ -152,21 +142,19 @@ function btnAddProduct() {
             <h4 class="product-name">${pName}</h4>
             <p class="product-price">Rs.${pPrice}</p>
             <h5 class="product-name">qty: ${pQty}</h5>
-            <button class="add-cart-btn" onclick="btnEdit(${index})">
+            <button class="add-cart-btn" onclick="btnEdit()">
                 Edit
             </button>
         </div>
     `
-
     document.getElementById("lblProductsDisplay").innerHTML += `
         <div class="product-card">
             <div class="product-img">${emoji}</div>
             <h4 class="product-name">${pName}</h4>
             <p class="product-price">Rs.${pPrice}</p>
-            <button class="add-cart-btn" onclick="btnAddToCart(${index})">
+            <button class="add-cart-btn" onclick="btnAddToCart()">
                 Add to Cart
             </button>
         </div>
     `
-
 }
