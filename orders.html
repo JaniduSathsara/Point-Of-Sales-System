@@ -5,14 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Orders</title>
-
     <link rel="stylesheet" href="CSS/style.css">
 </head>
 
 <body>
-
     <div class="container">
-
         <div class="sidebar">
             <div class="sidebar-logo">
                 <h2 class="logo-title">
@@ -28,30 +25,29 @@
                 <a href="settings.html" class="nav-link">Settings</a>
             </div>
             <div class="logout">
-                <a href="index.html" class="logout-link">Logout</a>
+                <a href="#" class="logout-link" onclick="logout()">Logout</a>
             </div>
-
         </div>
 
         <div class="main">
             <div class="topbar">
-
                 <div>
-                    <h2 class="page-title">Point of Sale</h2>
-                    <p class="page-description">Manage your sales and orders</p>
+                    <h2 class="page-title">Orders</h2>
+                    <p class="page-description">View and manage past sales orders</p>
                 </div>
-
                 <div class="profile">
                     <span class="profile-name">Admin</span>
                     <div class="avatar">A</div>
                 </div>
+            </div>
 
+            <div class="page-content-padded">
+                <div id="ordersList">
+                </div>
             </div>
         </div>
     </div>
-
     <script src="app.js"></script>
-
 </body>
 
 </html>
