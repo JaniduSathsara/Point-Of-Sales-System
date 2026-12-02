@@ -21,6 +21,8 @@ let products = [
     }
 ]
 
+const newProducts = [];
+
 localStorage.setItem("products", JSON.stringify(products));
 
 // localStorage.clear()
@@ -91,9 +93,20 @@ function calculateTotal() {
 
     return total
 }
+console.log(products);
+
 
 function btnBuy() {
     let total = calculateTotal();
+    for (const product of products) {
+        let index = products.indexOf(product);
+        let countElement = document.getElementById("lblCount" + index);
+        if (countElement != null) {
+            product.qty -= Number(countElement.innerHTML);
+        }
+    }
+    console.log(products);
+    
     let sub = document.getElementById("lblsubTotalaPrice").innerHTML;
     let totalP = document.getElementById("lblTotalaPrice").innerHTML;
 
@@ -248,7 +261,7 @@ function btnSave(index) {
     document.getElementById("lblNewProductQty").value = "";
 
     document.getElementById("productForm").style.display = "none"
-    
+
 }
 
 
