@@ -21,6 +21,11 @@ let products = [
     }
 ]
 
+localStorage.setItem("products", JSON.stringify(products));
+
+// localStorage.clear()
+
+
 function btnAddToCart(index) {
     let qty = document.getElementById("lblCount" + index);
 
@@ -81,7 +86,7 @@ function calculateTotal() {
         }
     })
 
-    document.getElementById("lblsubTotalaPrice").innerHTML =  "Rs. " + total.toFixed(2);
+    document.getElementById("lblsubTotalaPrice").innerHTML = "Rs. " + total.toFixed(2);
     document.getElementById("lblTotalaPrice").innerHTML = "Rs. " + total.toFixed(2);
 
     return total
@@ -147,14 +152,51 @@ function btnAddProduct() {
             </button>
         </div>
     `
+
+
+
     document.getElementById("lblProductsDisplay").innerHTML += `
-        <div class="product-card">
-            <div class="product-img">${emoji}</div>
-            <h4 class="product-name">${pName}</h4>
-            <p class="product-price">Rs.${pPrice}</p>
-            <button class="add-cart-btn" onclick="btnAddToCart()">
-                Add to Cart
-            </button>
+    <div class="product-card">
+    <div class="product-img">${emoji}</div>
+    <h4 class="product-name">${pName}</h4>
+    <p class="product-price">Rs.${pPrice}</p>
+    <button class="add-cart-btn" onclick="btnAddToCart()">
+    Add to Cart
+    </button>
+    </div>
+    `
+    products.push(
+        {
+            name: pName,
+            price: pPrice,
+            qty: pQty
+        });
+
+    localStorage.setItem("products", JSON.stringify(products));
+}
+
+function btnEdit(index) {
+
+    let product = products[index];
+    
+    document.getElementById("productForm").innerHTML = `
+        <div class="login-box">
+            <form>
+                <div class="input-group">
+                    <label for="username">Product-Name</label>
+                    <input type="text" id="lblProductName" placeholder="Enter your Product name" value="${product.name}">
+                </div>
+                <div class="input-group">
+                    <label for="username">Product-Price</label>
+                    <input type="text" id="lblProductPrice" placeholder="Enter your Product price" value="${product.price}">
+                </div>
+                <div class="input-group">
+                    <label for="username">Product-QTY</label>
+                    <input type="text" id="lblProductQty" placeholder="Enter your Product qty" value="${product.qty}">
+                </div>
+
+                <button type="button" class="btn-login" onclick="btnSave()">Save</button>
+            </form>
         </div>
     `
 }
