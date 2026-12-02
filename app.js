@@ -166,8 +166,8 @@ function btnAddProductList() {
 function btnAddProduct() {
     let emoji = document.getElementById("lblProduct").value
     let pName = document.getElementById("lblProductName").value
-    let pPrice = Number(document.getElementById("lblProductPrice").value)
-    let pQty = Number(document.getElementById("lblProductQty").value)
+    let pPrice = document.getElementById("lblProductPrice").value
+    let pQty = document.getElementById("lblProductQty").value
 
     document.getElementById("newProducts").innerHTML += `
         <div class="product-card">
@@ -180,9 +180,6 @@ function btnAddProduct() {
             </button>
         </div>
     `
-
-
-
     // document.getElementById("lblProductsDisplay").innerHTML += `
     // <div class="product-card">
     // <div class="product-img">${emoji}</div>
@@ -214,21 +211,44 @@ function btnEdit(index) {
             <form>
                 <div class="input-group">
                     <label for="username">Product-Name</label>
-                    <input type="text" id="lblProductName" placeholder="Enter your Product name" value="${product.name}">
+                    <input type="text" id="lblNewProductName" placeholder="Enter your Product name" value="${product.name}">
                 </div>
                 <div class="input-group">
                     <label for="username">Product-Price</label>
-                    <input type="text" id="lblProductPrice" placeholder="Enter your Product price" value="${product.price}">
+                    <input type="text" id="lblNewProductPrice" placeholder="Enter your Product price" value="${product.price}">
                 </div>
                 <div class="input-group">
                     <label for="username">Product-QTY</label>
-                    <input type="text" id="lblProductQty" placeholder="Enter your Product qty" value="${product.qty}">
+                    <input type="text" id="lblNewProductQty" placeholder="Enter your Product qty" value="${product.qty}">
                 </div>
 
                 <button type="button" class="btn-login" onclick="btnSave()">Save</button>
             </form>
         </div>
     `
+    document.getElementById("productForm").style.display = "block"
+}
+
+function btnSave(index) {
+
+    let newProductName = document.getElementById("lblNewProductName").value;
+    let newProductPrice = document.getElementById("lblNewProductPrice").value;
+    let newProductQty = document.getElementById("lblNewProductQty").value;
+
+    products.push({
+        name: newProductName,
+        price: newProductPrice,
+        qty: newProductQty
+    });
+    localStorage.setItem("products", JSON.stringify(products));
+
+
+    document.getElementById("lblNewProductName").value = "";
+    document.getElementById("lblNewProductPrice").value = "";
+    document.getElementById("lblNewProductQty").value = "";
+
+    document.getElementById("productForm").style.display = "none"
+    
 }
 
 
