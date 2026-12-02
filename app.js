@@ -108,7 +108,7 @@ function btnBuy() {
     // console.log(products);
 
     localStorage.setItem("products", JSON.stringify(products));
-    
+
     let sub = document.getElementById("lblsubTotalaPrice").innerHTML;
     let totalP = document.getElementById("lblTotalaPrice").innerHTML;
 
@@ -195,16 +195,6 @@ function btnAddProduct() {
             </button>
         </div>
     `
-    // document.getElementById("lblProductsDisplay").innerHTML += `
-    // <div class="product-card">
-    // <div class="product-img">${emoji}</div>
-    // <h4 class="product-name">${pName}</h4>
-    // <p class="product-price">Rs.${pPrice}</p>
-    // <button class="add-cart-btn" onclick="btnAddToCart()">
-    // Add to Cart
-    // </button>
-    // </div>
-    // `
     products.push(
         {
             name: pName,
@@ -215,6 +205,22 @@ function btnAddProduct() {
     localStorage.setItem("products", JSON.stringify(products));
 
     document.getElementById("productAddForm").style.display = "none";
+}
+
+function displayNewProducts() {
+    let savedProducts = [localStorage.getItem("products")]
+    savedProducts.forEach((product) => {
+        document.getElementById("lblProductsDisplay").innerHTML += `
+            <div class="product-card">
+                <div class="product-img">${product.emoji}</div>
+                <h4 class="product-name">${product.name}</h4>
+                <p class="product-price">Rs.${product.price}</p>
+                <button class="add-cart-btn" onclick="btnAddToCart()">
+                    Add to Cart
+                </button>
+            </div>
+        `
+    });
 }
 
 function btnEdit(index) {
