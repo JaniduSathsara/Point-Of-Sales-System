@@ -135,9 +135,9 @@ function btnLogin() {
     }
 }
 
-function btnAddProduct() {
+function btnAddProductList() {
     document.getElementById("productAddForm").innerHTML = `
-    <div class="login-box">
+   <div class="login-box">
         <form>
             <div class="input-group">
                 <label for="username">product</label>
@@ -159,8 +159,11 @@ function btnAddProduct() {
             <button type="button" class="btn-login" onclick="btnAddProduct()">Add Product</button>
         </form>
     </div>
-    
     `
+    document.getElementById("productAddForm").style.display = "block";
+}
+
+function btnAddProduct() {
     let emoji = document.getElementById("lblProduct").value
     let pName = document.getElementById("lblProductName").value
     let pPrice = Number(document.getElementById("lblProductPrice").value)
@@ -180,16 +183,16 @@ function btnAddProduct() {
 
 
 
-    document.getElementById("lblProductsDisplay").innerHTML += `
-    <div class="product-card">
-    <div class="product-img">${emoji}</div>
-    <h4 class="product-name">${pName}</h4>
-    <p class="product-price">Rs.${pPrice}</p>
-    <button class="add-cart-btn" onclick="btnAddToCart()">
-    Add to Cart
-    </button>
-    </div>
-    `
+    // document.getElementById("lblProductsDisplay").innerHTML += `
+    // <div class="product-card">
+    // <div class="product-img">${emoji}</div>
+    // <h4 class="product-name">${pName}</h4>
+    // <p class="product-price">Rs.${pPrice}</p>
+    // <button class="add-cart-btn" onclick="btnAddToCart()">
+    // Add to Cart
+    // </button>
+    // </div>
+    // `
     products.push(
         {
             name: pName,
@@ -198,6 +201,8 @@ function btnAddProduct() {
         });
 
     localStorage.setItem("products", JSON.stringify(products));
+
+    document.getElementById("productAddForm").style.display = "none";
 }
 
 function btnEdit(index) {
