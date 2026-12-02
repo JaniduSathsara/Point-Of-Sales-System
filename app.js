@@ -21,7 +21,7 @@ let products = [
     }
 ]
 
-const newProducts = [];
+// const newProducts = [];
 
 localStorage.setItem("products", JSON.stringify(products));
 
@@ -93,7 +93,7 @@ function calculateTotal() {
 
     return total
 }
-console.log(products);
+// console.log(products);
 
 
 function btnBuy() {
@@ -105,7 +105,9 @@ function btnBuy() {
             product.qty -= Number(countElement.innerHTML);
         }
     }
-    console.log(products);
+    // console.log(products);
+
+    localStorage.setItem("products", JSON.stringify(products));
     
     let sub = document.getElementById("lblsubTotalaPrice").innerHTML;
     let totalP = document.getElementById("lblTotalaPrice").innerHTML;
