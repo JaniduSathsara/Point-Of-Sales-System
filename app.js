@@ -136,6 +136,31 @@ function btnLogin() {
 }
 
 function btnAddProduct() {
+    document.getElementById("productAddForm").innerHTML = `
+    <div class="login-box">
+        <form>
+            <div class="input-group">
+                <label for="username">product</label>
+                <input type="text" id="lblProduct" placeholder="Enter Product emoji">
+            </div>
+            <div class="input-group">
+                <label for="username">Product-Name</label>
+                <input type="text" id="lblProductName" placeholder="Enter your Product name">
+            </div>
+            <div class="input-group">
+                <label for="username">Product-Price</label>
+                <input type="text" id="lblProductPrice" placeholder="Enter your Product price">
+            </div>
+            <div class="input-group">
+                <label for="username">Product-QTY</label>
+                <input type="text" id="lblProductQty" placeholder="Enter your Product qty">
+            </div>
+
+            <button type="button" class="btn-login" onclick="btnAddProduct()">Add Product</button>
+        </form>
+    </div>
+    
+    `
     let emoji = document.getElementById("lblProduct").value
     let pName = document.getElementById("lblProductName").value
     let pPrice = Number(document.getElementById("lblProductPrice").value)
@@ -178,7 +203,7 @@ function btnAddProduct() {
 function btnEdit(index) {
 
     let product = products[index];
-    
+
     document.getElementById("productForm").innerHTML = `
         <div class="login-box">
             <form>
