@@ -314,9 +314,27 @@ function btnDelete() {
 
 }
 
-function loadOrders() {
+function btnViewOrderList() {
+    let orderID = '0'
+    orderID++
     let savedProducts = JSON.parse(localStorage.getItem("products"));
 
-    document.getElementById("ordersList").innerHTML = ``
+
+    document.getElementById("ordersList").innerHTML = `
+        <div class="order-item">
+            <div class="order-header">
+                <h3>Order - ${orderID}</h3>
+                <span class="order-status">Completed</span>
+            </div>
+
+            <div class="order-details">
+                <p><span>Items:</span>${savedProducts.name}</p>
+                <p><span>Total:</span> ${savedProducts.price}</p>
+            </div>
+            <div>
+                <button class="btn-view">View</button>
+            </div>
+        </div>
+    `
 
 }
