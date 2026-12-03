@@ -311,5 +311,12 @@ function btnSave(index) {
 function btnDelete() {
     localStorage.clear()
     console.log("System deleted");
-    
+
+}
+
+function loadOrders() {
+    let savedProducts = JSON.parse(localStorage.getItem("products"));
+
+    document.getElementById("ordersList").innerHTML = ``
+
 }
