@@ -308,7 +308,7 @@ function btnSave(index) {
     btnViewProductList();
 }
 
-function btnDelete(index) {
+function btnDelete() {
     localStorage.clear()
     console.log("System deleted");
     
