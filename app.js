@@ -316,8 +316,7 @@ function btnDelete() {
 
 function btnViewOrderList() {
     let savedProducts = JSON.parse(localStorage.getItem("products"))
-
-    let orderID = localStorage.getItem("orderID") || 0;
+    let orderID = 0
     orderID++
 
     let total = 0;
@@ -326,7 +325,7 @@ function btnViewOrderList() {
         total += Number(product.price);
     }
 
-    document.getElementById("ordersList").innerHTML = `
+    document.getElementById("ordersList").innerHTML += `
         <div class="order-item">
             <div class="order-header">
                 <h3>Order - ${orderID}</h3>
@@ -337,7 +336,7 @@ function btnViewOrderList() {
                 <p><span>Total:</span> ${total.toFixed(2)}</p>
             </div>
             <div>
-                <button class="btn-view" onclick = "btnViewBillInfo()">View</button>
+                <button class="btn-view" onclick="btnViewBillInfo()">View</button>
             </div>
         </div>
     `
@@ -345,27 +344,28 @@ function btnViewOrderList() {
 
 function btnViewBillInfo() {
     // console.log("hi");
-    document.getElementById("lblViewOrderRecipt"), innerHTML = `
+    let num = "test"
+    document.getElementById("lblViewOrderRecipt").innerHTML = `
         <div class="receipt">
             <h3 class="center">Party Time Party Favors</h3>
             <p class="center">No:12 Gall Road, Panadura</p>
             <p class="center">Tel:0123456789</p>
             <hr>
-            <p>Order: ${orderID}</p>
-            <p>Date: ${now.toLocaleDateString()}</p>
+            <p>Order: ${num}</p>
+            <p>Date: ${num}</p>
             <hr>
-            <p>Subtotal: ${sub}</p>
+            <p>Subtotal: ${num}</p>
             <p>Discount: Rs. 0.00</p>
             <hr>
-            <p>Total: ${totalP}</p>
+            <p>Total: ${num}</p>
             <hr>
             <p class="center">Thank You!</p>
             <button onclick="window.print()">Print</button>
-            <button onclick="btnDeleteOrder()">Delete</button>
+            <button onclick="btnCloseOrder()">Close</button>
         </div>
     `
 }
 
-function btnDeleteOrder() {
+function btnCloseOrder() {
 
 }
