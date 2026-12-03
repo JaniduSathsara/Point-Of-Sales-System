@@ -223,7 +223,7 @@ function btnAddProduct() {
     let pPrice = Number(document.getElementById("lblProductPrice").value);
     let pQty = Number(document.getElementById("lblProductQty").value);
 
-    if (emoji === "" || pName === "" || pPrice <= 0 || pQty <= 0) {
+    if (emoji === "" || pName === "") {
         alert("Please enter valid product details");
         return;
     }
@@ -310,7 +310,6 @@ function btnSave(index) {
 
 function btnDelete(index) {
     localStorage.clear()
-
     console.log("System deleted");
     
 }
