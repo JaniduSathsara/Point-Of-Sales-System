@@ -181,17 +181,16 @@ function btnAddProductList() {
     </div>
     `
     document.getElementById("productAddForm").style.display = "block";
-    // loadRecentProducts()
 }
 
 
-function btnViewProductList(){
-    let listOfProducts = localStorage.getItem("products")
-    console.log(JSON.parse(listOfProducts));
-
+function btnViewProductList() {
+    let listOfProducts = localStorage.getItem("products");
+    let products = JSON.parse(listOfProducts);
+    document.getElementById("newProducts").innerHTML = "";
     for (let productList of products) {
-        document.getElementById("newProducts").innerHTML 
-        += `
+        document.getElementById("newProducts").innerHTML
+            += `
             <div class="product-card">
                 <div class="product-img">${productList.imoji}</div>
                 <h4 class="product-name">${productList.name}</h4>
@@ -203,7 +202,6 @@ function btnViewProductList(){
             </div>
         `
     }
-
 }
 
 function btnAddProduct() {
