@@ -315,10 +315,16 @@ function btnDelete() {
 }
 
 function btnViewOrderList() {
-    let orderID = '0'
-    orderID++
-    let savedProducts = JSON.parse(localStorage.getItem("products"));
+    let savedProducts = JSON.parse(localStorage.getItem("products"))
 
+    let orderID = localStorage.getItem("orderID") || 0;
+    orderID++
+
+    let total = 0;
+
+    for (let product of savedProducts) {
+        total += Number(product.price);
+    }
 
     document.getElementById("ordersList").innerHTML = `
         <div class="order-item">
@@ -326,15 +332,18 @@ function btnViewOrderList() {
                 <h3>Order - ${orderID}</h3>
                 <span class="order-status">Completed</span>
             </div>
-
             <div class="order-details">
-                <p><span>Items:</span>${savedProducts.name}</p>
-                <p><span>Total:</span> ${savedProducts.price}</p>
+                <p><span>Items:</span>${savedProducts.length}</p>
+                <p><span>Total:</span> ${total.toFixed(2)}</p>
             </div>
             <div>
-                <button class="btn-view">View</button>
+                <button class="btn-view" onclick = "btnViewBillInfo()">View</button>
             </div>
         </div>
     `
+}
 
+function btnViewBillInfo() {
+    console.log("hi");
+    
 }
