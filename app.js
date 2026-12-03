@@ -1,25 +1,30 @@
 const products = [
     {
+        imoji: "🎈",
         name: "Balloons",
         price: 850, qty: 10
     },
     {
+        imoji: "🎊",
         name: "Banners",
         price: 1200, qty: 10
     },
     {
+        imoji: "🕯️",
         name: "Candles",
         price: 250, qty: 10
     },
     {
+        imoji: "🎁",
         name: "Gift Box",
         price: 950, qty: 10
     },
     {
+        imoji: "🥳",
         name: "Party Hats",
         price: 300, qty: 10
     }
-]
+];
 
 // const newProducts = [];
 
@@ -176,18 +181,19 @@ function btnAddProductList() {
     </div>
     `
     document.getElementById("productAddForm").style.display = "block";
-    loadRecentProducts()
+    // loadRecentProducts()
 }
 
 
-function loadRecentProducts() {
+function btnViewProductList(){
     let listOfProducts = localStorage.getItem("products")
     console.log(JSON.parse(listOfProducts));
 
     for (let productList of products) {
-        document.getElementById("newProducts").innerHTML = `
+        document.getElementById("newProducts").innerHTML 
+        += `
             <div class="product-card">
-                <div class="product-img">${productList.name}</div>
+                <div class="product-img">${productList.imoji}</div>
                 <h4 class="product-name">${productList.name}</h4>
                 <p class="product-price">Rs.${productList.price}.00</p>
                 <h5 class="product-name">qty:${productList.qty}</h5>
@@ -284,7 +290,6 @@ function btnSave(index) {
         qty: newProductQty
     });
     localStorage.setItem("products", JSON.stringify(products))
-
 
     document.getElementById("lblNewProductName").value = "";
     document.getElementById("lblNewProductPrice").value = "";
