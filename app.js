@@ -344,6 +344,28 @@ function btnViewOrderList() {
 }
 
 function btnViewBillInfo() {
-    console.log("hi");
-    
+    // console.log("hi");
+    document.getElementById("lblViewOrderRecipt"), innerHTML = `
+        <div class="receipt">
+            <h3 class="center">Party Time Party Favors</h3>
+            <p class="center">No:12 Gall Road, Panadura</p>
+            <p class="center">Tel:0123456789</p>
+            <hr>
+            <p>Order: ${orderID}</p>
+            <p>Date: ${now.toLocaleDateString()}</p>
+            <hr>
+            <p>Subtotal: ${sub}</p>
+            <p>Discount: Rs. 0.00</p>
+            <hr>
+            <p>Total: ${totalP}</p>
+            <hr>
+            <p class="center">Thank You!</p>
+            <button onclick="window.print()">Print</button>
+            <button onclick="btnDeleteOrder()">Delete</button>
+        </div>
+    `
+}
+
+function btnDeleteOrder() {
+
 }
