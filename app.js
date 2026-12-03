@@ -302,9 +302,15 @@ function btnSave(index) {
     document.getElementById("lblNewProductName").value = "";
     document.getElementById("lblNewProductPrice").value = "";
     document.getElementById("lblNewProductQty").value = "";
-    
+
     document.getElementById("productForm").style.display = "none";
 
     btnViewProductList();
 }
-// localStorage.clear()
+
+function btnDelete(index) {
+    localStorage.clear()
+
+    console.log("System deleted");
+    
+}
