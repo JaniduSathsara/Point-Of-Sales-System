@@ -340,6 +340,7 @@ function btnViewOrderList() {
             </div>
         </div>
     `
+    
 }
 
 function btnViewBillInfo() {
@@ -364,8 +365,10 @@ function btnViewBillInfo() {
             <button onclick="btnCloseOrder()">Close</button>
         </div>
     `
+    document.getElementById("lblViewOrderRecipt").style.display = "block";
 }
 
 function btnCloseOrder() {
 
+    document.getElementById("lblViewOrderRecipt").style.display = "none";
 }
