@@ -174,7 +174,6 @@ function btnBuy() {
         total: totalP,
         status: "Completed"
     };
-
     orders.push(newOrder);
 
     localStorage.setItem("orders", JSON.stringify(orders));
