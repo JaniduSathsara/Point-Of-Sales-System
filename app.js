@@ -1,5 +1,8 @@
 
-const products = [
+let products = JSON.parse(localStorage.getItem("products"));
+
+
+products = [
     {
         imoji: "🎈",
         name: "Balloons",
@@ -32,24 +35,31 @@ const products = [
     }
 ];
 
-
 localStorage.setItem("products", JSON.stringify(products));
+
+
+if (!localStorage.getItem("orders")) {
+    localStorage.setItem("orders", JSON.stringify([]));
+}
 
 let savedProducts = JSON.parse(localStorage.getItem("products"));
 
 
+function getNextOrderId() {
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+    if (orders.length === 0) {
+        return 1;
+    }
+    let maxID = Math.max(...orders.map(order => Number(order.id) || 0));
+    return maxID + 1;
+}
+
 function btnAddToCart(index) {
     let qty = document.getElementById("lblCount" + index);
+
     if (products[index].qty <= 0) {
         alert("Product is out of stock");
         return;
-    }
-    if (qty != null) {
-        if (Number(qty.innerHTML) < products[index].qty) {
-            qty.innerHTML = Number(qty.innerHTML) + 1;
-        } else {
-            alert("Maximum quantity reached");
-        }
     } else {
         document.getElementById("lblCurrentOrder").innerHTML += `
             <div class="cart-item">
@@ -64,13 +74,15 @@ function btnAddToCart(index) {
                     <button onclick="btnIncrease(${index})">+</button>
                 </div>
             </div>
-        `;
+        `
     }
     calculateTotal();
 }
 
+
 function btnIncrease(index) {
     let qty = document.getElementById("lblCount" + index);
+
     if (Number(qty.innerHTML) < products[index].qty) {
         qty.innerHTML = Number(qty.innerHTML) + 1;
     } else {
@@ -81,6 +93,7 @@ function btnIncrease(index) {
 
 function btnDecrease(index) {
     let qty = document.getElementById("lblCount" + index);
+
     if (Number(qty.innerHTML) > 1) {
         qty.innerHTML = Number(qty.innerHTML) - 1;
     } else {
@@ -91,6 +104,7 @@ function btnDecrease(index) {
 
 function calculateTotal() {
     let total = 0;
+
     products.forEach((element, index) => {
         let countElement = document.getElementById("lblCount" + index);
         if (countElement != null) {
@@ -98,31 +112,47 @@ function calculateTotal() {
             total += element.price * count;
         }
     });
+
     document.getElementById("lblsubTotalaPrice").innerHTML = "Rs. " + total.toFixed(2);
     document.getElementById("lblTotalaPrice").innerHTML = "Rs. " + total.toFixed(2);
-
     return total;
 }
 
 function btnBuy() {
     let total = calculateTotal();
+    let hasItems = false;
+
+    for (let index = 0; index < products.length; index++) {
+        let countElement = document.getElementById("lblCount" + index);
+
+        if (countElement != null && Number(countElement.innerHTML) > 0) {
+            hasItems = true;
+            break;
+        }
+    }
+
+    if (!hasItems) {
+        alert("Cart is empty");
+        return;
+    }
+
+    let orderItems = [];
 
     for (let index = 0; index < products.length; index++) {
         let countElement = document.getElementById("lblCount" + index);
 
         if (countElement != null) {
             let count = Number(countElement.innerHTML);
-            if (count > products[index].qty) {
-                alert("Not enough stock available");
-                return;
-            }
-        }
-    }
 
-    for (let index = 0; index < products.length; index++) {
-        let countElement = document.getElementById("lblCount" + index);
-        if (countElement != null) {
-            products[index].qty -= Number(countElement.innerHTML);
+            if (count > 0) {
+                orderItems.push({
+                    name: products[index].name,
+                    price: products[index].price,
+                    qty: count,
+                    imoji: products[index].imoji
+                });
+                products[index].qty -= count;
+            }
         }
     }
 
@@ -131,8 +161,23 @@ function btnBuy() {
     let sub = document.getElementById("lblsubTotalaPrice").innerHTML;
     let totalP = document.getElementById("lblTotalaPrice").innerHTML;
 
-    let orderID = "#001";
+    let orderID = getNextOrderId();
     let now = new Date();
+
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+    let newOrder = {
+        id: orderID,
+        date: now.toLocaleDateString() + " " + now.toLocaleTimeString(),
+        items: orderItems,
+        subtotal: sub,
+        total: totalP,
+        status: "Completed"
+    };
+
+    orders.push(newOrder);
+
+    localStorage.setItem("orders", JSON.stringify(orders));
 
     document.getElementById("billContent").innerHTML = `
         <div class="receipt">
@@ -140,7 +185,7 @@ function btnBuy() {
             <p class="center">No:12 Gall Road, Panadura</p>
             <p class="center">Tel:0123456789</p>
             <hr>
-            <p>Order: ${orderID}</p>
+            <p>Order: #${String(orderID).padStart(3, "0")}</p>
             <p>Date: ${now.toLocaleDateString()}</p>
             <hr>
             <p>Subtotal: ${sub}</p>
@@ -156,6 +201,7 @@ function btnBuy() {
     `
     document.getElementById("billPopup").style.display = "flex";
     document.getElementById("lblCurrentOrder").innerHTML = "";
+
     calculateTotal();
 }
 
@@ -197,11 +243,13 @@ function btnAddProductList() {
     document.getElementById("productAddForm").style.display = "block";
 }
 
-
 function btnViewProductList() {
-    let listOfProducts = JSON.parse(localStorage.getItem("products"));
+    let listOfProducts = JSON.parse(localStorage.getItem("products")) || [];
+
     products.splice(0, products.length, ...listOfProducts);
+
     document.getElementById("newProducts").innerHTML = "";
+
     products.forEach((productList, index) => {
         document.getElementById("newProducts").innerHTML += `
             <div class="product-card">
@@ -213,17 +261,17 @@ function btnViewProductList() {
                     Edit
                 </button>
             </div>
-        `;
+        `
     });
 }
 
 function btnAddProduct() {
-    let emoji = document.getElementById("lblProduct").value;
-    let pName = document.getElementById("lblProductName").value;
+    let emoji = document.getElementById("lblProduct").value.trim();
+    let pName = document.getElementById("lblProductName").value.trim();
     let pPrice = Number(document.getElementById("lblProductPrice").value);
     let pQty = Number(document.getElementById("lblProductQty").value);
 
-    if (emoji === "" || pName === "") {
+    if (emoji === "" || pName === "" || document.getElementById("lblProductPrice").value === "" || document.getElementById("lblProductQty").value === "" || !Number.isFinite(pPrice) || !Number.isFinite(pQty) || pPrice <= 0 || pQty < 0) {
         alert("Please enter valid product details");
         return;
     }
@@ -234,16 +282,17 @@ function btnAddProduct() {
         price: pPrice,
         qty: pQty
     });
-    localStorage.setItem("products", JSON.stringify(products))
-
+    localStorage.setItem("products", JSON.stringify(products));
     btnViewProductList();
-    document.getElementById("productAddForm").style.display = "none"
+    document.getElementById("productAddForm").style.display = "none";
 }
 
 function displayNewProducts() {
-    let savedProducts = JSON.parse(localStorage.getItem("products"))
-    document.getElementById("lblProductsDisplay").innerHTML = ""
-    savedProducts.forEach((product, index) => {
+    products = JSON.parse(localStorage.getItem("products")) || [];
+
+    document.getElementById("lblProductsDisplay").innerHTML = "";
+
+    products.forEach((product, index) => {
         document.getElementById("lblProductsDisplay").innerHTML += `
             <div class="product-card">
                 <div class="product-img">${product.imoji}</div>
@@ -260,6 +309,7 @@ function displayNewProducts() {
 
 function btnEdit(index) {
     let product = products[index];
+
     document.getElementById("productForm").innerHTML = `
         <div class="login-box">
             <form>
@@ -281,18 +331,19 @@ function btnEdit(index) {
             </form>
         </div>
     `
-    document.getElementById("productForm").style.display = "block"
+    document.getElementById("productForm").style.display = "block";
 }
 
 function btnSave(index) {
-    let newProductName = document.getElementById("lblNewProductName").value;
+    let newProductName = document.getElementById("lblNewProductName").value.trim();
     let newProductPrice = Number(document.getElementById("lblNewProductPrice").value);
     let newProductQty = Number(document.getElementById("lblNewProductQty").value);
 
-    if (newProductName === "" || newProductPrice <= 0 || newProductQty < 0) {
+    if (newProductName === "" || document.getElementById("lblNewProductPrice").value === "" || document.getElementById("lblNewProductQty").value === "" || !Number.isFinite(newProductPrice) || !Number.isFinite(newProductQty) || newProductPrice <= 0 || newProductQty < 0) {
         alert("Please enter valid product details");
         return;
     }
+
     products[index].name = newProductName;
     products[index].price = newProductPrice;
     products[index].qty = newProductQty;
@@ -309,66 +360,185 @@ function btnSave(index) {
 }
 
 function btnDelete() {
-    localStorage.clear()
-    console.log("System deleted");
+    localStorage.clear();
 
+    products = [];
+
+    document.getElementById("newProducts").innerHTML = "";
+    document.getElementById("lblProductsDisplay").innerHTML = "";
+    document.getElementById("ordersList").innerHTML = "";
+
+    console.log("System deleted");
+    alert("system deleted");
 }
 
 function btnViewOrderList() {
-    let savedProducts = JSON.parse(localStorage.getItem("products"))
-    let orderID = 0
-    orderID++
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
 
-    let total = 0;
+    document.getElementById("ordersList").innerHTML = "";
 
-    for (let product of savedProducts) {
-        total += Number(product.price);
+    if (orders.length === 0) {
+        document.getElementById("ordersList").innerHTML = "<p>No orders found.</p>";
+        return;
     }
 
-    document.getElementById("ordersList").innerHTML += `
-        <div class="order-item">
-            <div class="order-header">
-                <h3>Order - ${orderID}</h3>
-                <span class="order-status">Completed</span>
+    for (let i = orders.length - 1; i >= 0; i--) {
+        let order = orders[i];
+        let itemCount = 0;
+
+        if (order.items) {
+            order.items.forEach(item => {
+                itemCount += item.qty;
+            });
+        }
+
+        document.getElementById("ordersList").innerHTML += `
+            <div class="order-item">
+                <div class="order-header">
+                    <h3>Order - #${String(order.id).padStart(3, "0")}</h3>
+                    <span class="order-status">${order.status || "Completed"}</span>
+                </div>
+                <div class="order-details">
+                    <p><span>Date:</span> ${order.date}</p>
+                    <p><span>Items:</span> ${itemCount}</p>
+                    <p><span>Total:</span> ${order.total}</p>
+                </div>
+                <div>
+                    <button class="btn-view" onclick="btnViewBillInfo(${i})">View</button>
+                </div>
             </div>
-            <div class="order-details">
-                <p><span>Items:</span>${savedProducts.length}</p>
-                <p><span>Total:</span> ${total.toFixed(2)}</p>
-            </div>
-            <div>
-                <button class="btn-view" onclick="btnViewBillInfo()">View</button>
-            </div>
-        </div>
-    `
-    
+        `;
+    }
 }
 
-function btnViewBillInfo() {
-    // console.log("hi");
-    let num = "test"
+function btnViewBillInfo(index) {
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+    if (index < 0 || index >= orders.length) {
+        alert("Order not found");
+        return;
+    }
+
+    let order = orders[index];
+
+    let itemsHtml = "";
+
+    if (order.items && order.items.length > 0) {
+        order.items.forEach(item => {
+            itemsHtml += `<p>${item.imoji || ""} ${item.name} x${item.qty} - Rs.${(item.price * item.qty).toFixed(2)}</p>`;
+        });
+    }
     document.getElementById("lblViewOrderRecipt").innerHTML = `
         <div class="receipt">
             <h3 class="center">Party Time Party Favors</h3>
             <p class="center">No:12 Gall Road, Panadura</p>
             <p class="center">Tel:0123456789</p>
             <hr>
-            <p>Order: ${num}</p>
-            <p>Date: ${num}</p>
+            <p>Order: #${String(order.id).padStart(3, "0")}</p>
+            <p>Date: ${order.date}</p>
             <hr>
-            <p>Subtotal: ${num}</p>
+            ${itemsHtml}
+            <hr>
+            <p>Subtotal: ${order.subtotal}</p>
             <p>Discount: Rs. 0.00</p>
             <hr>
-            <p>Total: ${num}</p>
+            <p>Total: ${order.total}</p>
             <hr>
             <p class="center">Thank You!</p>
             <button onclick="window.print()">Print</button>
             <button onclick="btnCloseOrder()">Close</button>
+            <button onclick="btnDeleteOrder(${index})">Delete</button>
         </div>
     `
     document.getElementById("lblViewOrderRecipt").style.display = "block";
 }
 
 function btnCloseOrder() {
-
     document.getElementById("lblViewOrderRecipt").style.display = "none";
+}
+
+function btnDeleteOrder(index) {
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+    if (index < 0 || index >= orders.length) {
+        alert("Order not found");
+        return;
+    }
+
+    if (confirm("Are you sure you want to delete this order?")) {
+        orders.splice(index, 1);
+
+        localStorage.setItem("orders", JSON.stringify(orders));
+        document.getElementById("lblViewOrderRecipt").style.display = "none";
+        btnViewOrderList();
+        alert("Order deleted successfully");
+    }
+}
+
+function loadReports() {
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+    let products = JSON.parse(localStorage.getItem("products")) || [];
+
+    let totalSales = 0;
+    let totalOrders = orders.length;
+    let totalItems = 0;
+
+    orders.forEach(order => {
+        totalSales += Number(String(order.total).replace("Rs. ", "")) || 0;
+
+        if (order.items) {
+            order.items.forEach(item => {
+                totalItems += Number(item.qty);
+            });
+        }
+    });
+
+    document.getElementById("reportSummary").innerHTML = `
+        <div class="product-card">
+            <h3>Total Sales</h3>
+            <h2>Rs. ${totalSales.toFixed(2)}</h2>
+        </div>
+        <div class="product-card">
+            <h3>Total Orders</h3>
+            <h2>${totalOrders}</h2>
+        </div>
+        <div class="product-card">
+            <h3>Total Items Sold</h3>
+            <h2>${totalItems}</h2>
+        </div>
+        <div class="product-card">
+            <h3>Total Products</h3>
+            <h2>${products.length}</h2>
+        </div>
+    `
+    let recentOrders = orders.slice(-5).reverse();
+    document.getElementById("recentOrdersList").innerHTML = "";
+
+    if (recentOrders.length === 0) {
+        document.getElementById("recentOrdersList").innerHTML = "<p>No orders found.</p>";
+        return;
+    }
+    recentOrders.forEach(order => {
+        document.getElementById("recentOrdersList").innerHTML += `
+            <div class="order-item">
+                <div class="order-header">
+                    <h3>Order - #${String(order.id).padStart(3, "0")}</h3>
+                    <span class="order-status">${order.status || "Completed"}</span>
+                </div>
+                <div class="order-details">
+                    <p><span>Date:</span> ${order.date}</p>
+                    <p><span>Total:</span> ${order.total}</p>
+                </div>
+            </div>
+        `
+    });
+}
+
+function logout() {
+    window.location.assign("index.html");
+}
+
+function btnDelete() {
+    localStorage.clear()
+    alert("Database Cleared")
 }

@@ -21,7 +21,7 @@
                 <a href="homePage.html" class="nav-link">Dashboard</a>
                 <a href="products.html" class="nav-link">Products</a>
                 <a href="orders.html" class="nav-link">Orders</a>
-                <a href="reports.html" class="nav-link active">Reports</a>
+                <a href="report.html" class="nav-link active">Reports</a>
                 <a href="settings.html" class="nav-link">Settings</a>
             </div>
             <div class="logout">
@@ -38,6 +38,21 @@
                 <div class="profile">
                     <span class="profile-name">Admin</span>
                     <div class="avatar">A</div>
+                </div>
+            </div>
+
+            <div class="page-content-padded">
+                <br>
+                <button type="button" class="btn-login" onclick="loadReports()">Refresh Reports</button>
+                <br><br>
+
+                <div id="reportSummary" class="product-grid">
+
+                </div>
+
+                <br>
+                <h3 class="section-title">Recent Orders</h3>
+                <div id="recentOrdersList">
                 </div>
             </div>
         </div>
